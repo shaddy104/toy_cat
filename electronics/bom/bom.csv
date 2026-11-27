@@ -1,0 +1,15 @@
+Refs,Component,Manufacturer,Model,Qty,Dimensions (mm),Unit price (USD),Total (USD),Verification,Datasheet
+U1,ESP32 DevKit V1,Espressif,ESP32-WROOM-32,1,28 × 52 × 13,9.5,9.5,approximate,https://www.espressif.com/en/products/modules/esp32
+U2,PIR motion sensor,Generic,HC-SR501,1,32 × 24 × 24,2.2,2.2,approximate,https://www.mpja.com/download/31227sc.pdf
+SW1,Push button 12 mm,Generic,Tactile momentary,1,12 × 12 × 7,0.25,0.25,approximate,https://www.sparkfun.com/datasheets/Components/GPIO/PRT-10377.pdf
+U3,HC-SR04 ultrasonic distance,Generic,HC-SR04,1,45 × 20 × 15,3.5,3.5,verified,https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf
+U4,Active buzzer module,Generic,5 V active buzzer,1,15 × 12 × 12,1.2,1.2,approximate,https://components101.com/buzzer/active-buzzer
+DS1,"OLED display 0.96"" I²C",Generic,SSD1306 128×64,1,27.3 × 27.8 × 4,4.5,4.5,verified,https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf
+U5,Relay module (1 channel),Generic,SRD-05VDC-SL-C,1,43 × 26 × 18,2.8,2.8,approximate,https://components101.com/switches/5v-single-channel-relay-module-pinout-features-datasheet
+R1,Resistor 220 Ω,Generic,1/4 W carbon film,1,6.3 × 2.3 × 2.3,0.02,0.02,verified,https://www.vishay.com/docs/28729/cfr.pdf
+R2,Resistor 10 kΩ,Generic,1/4 W carbon film,1,6.3 × 2.3 × 2.3,0.02,0.02,verified,https://www.vishay.com/docs/28729/cfr.pdf
+U6,Half-size breadboard,Generic,400 tie-point,1,82 × 55 × 10,3,3,approximate,
+U7,Jumper wires (set),Generic,M-M 20 cm,1,0 × 0 × 0,2.5,2.5,verified,
+U8,USB power supply 5 V / 2 A,Generic,5 V 2 A adapter,1,45 × 60 × 30,6,6,approximate,
+
+,,,,,,Estimated total,35.49,,

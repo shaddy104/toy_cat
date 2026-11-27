@@ -1,0 +1,13 @@
+# YOTZ STUDIO export
+node_modules/
+dist/
+build/
+.env
+.env.*
+secrets/
+*.pem
+*.key
+*.log
+.DS_Store
+.arduino15/
+__pycache__/

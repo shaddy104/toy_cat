@@ -1,0 +1,20 @@
+Net,Class,From,To,Protocol
++5V,power,U1 · VIN,U2 · VCC,power
+GND,ground,U1 · GND,U2 · GND,ground
+GND,ground,U1 · GND,SW1 · 2,ground
++5V,power,U1 · VIN,U3 · VCC,power
+GND,ground,U1 · GND,U3 · GND,ground
++5V,power,U1 · VIN,U4 · VCC,power
+GND,ground,U1 · GND,U4 · GND,ground
++5V,power,U1 · VIN,DS1 · VCC,power
+GND,ground,U1 · GND,DS1 · GND,ground
++5V,power,U1 · VIN,U5 · VCC,power
+GND,ground,U1 · GND,U5 · GND,ground
+GPIO21,i2c,U1 · GPIO21,DS1 · SDA,i2c
+GPIO22,i2c,U1 · GPIO22,DS1 · SCL,i2c
+GPIO4,signal,U1 · GPIO4,U2 · OUT,digital
+GPIO5,signal,U1 · GPIO5,U3 · TRIG,digital
+GPIO13,signal,U1 · GPIO13,U3 · ECHO,digital
+GPIO14,signal,U1 · GPIO14,SW1 · 1,gpio
+GPIO16,signal,U1 · GPIO16,U4 · I/O,digital
+GPIO17,signal,U1 · GPIO17,U5 · IN,digital

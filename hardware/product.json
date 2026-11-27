@@ -1,0 +1,782 @@
+{
+  "name": "I want to create a",
+  "suite": "basic",
+  "requirements": {
+    "summary": "A hobbyist-buildable smart doorbell concept that detects visitors via motion/distance/button sensing, provides local audible and visual notification, and—where Wi-Fi is available—forwards simple alerts for remote monitoring. True AI-assisted voice conversation and video monitoring are not achievable with this catalog because it contains no camera, microphone, or speaker.",
+    "functional": [
+      "Detect visitor presence via pir-hc-sr501 motion sensor and/or hc-sr04 ultrasonic distance sensor",
+      "Allow a visitor to trigger the doorbell using push-button-12mm",
+      "Emit an audible chime/alert via buzzer-5v on visitor detection or button press",
+      "Provide visual/status feedback via led-5mm or an I2C display (oled-096-i2c / lcd-16x2-i2c)",
+      "Optionally actuate relay-module-5v to control an external accessory such as a door strike or siren",
+      "(Wi-Fi variant only) Send a visitor-detected event over esp32-devkit's Wi-Fi radio for remote notification"
+    ],
+    "nonfunctional": [
+      "Build using only parts present in the provided component catalog",
+      "Operate as a single breadboard prototype without a custom PCB",
+      "Respect the 5V logic domain for Uno/Nano variants and account for 3.3V logic on ESP32/Pico variants",
+      "Be assembled and wired by a hobbyist using jumper-wires and breadboard-half",
+      "Run on USB or battery power via usb-supply-5v, battery-9v, or power-module-mb102"
+    ],
+    "constraints": [
+      "No camera, microphone, or speaker exists in the catalog, so genuine AI-assisted conversation and video monitoring cannot be implemented with these parts",
+      "Exactly one MCU id may be used per alternative",
+      "esp32-devkit and raspberry-pi-pico run at 3.3V logic while most sensors/actuators are 5V parts, and the catalog has no dedicated level-shifter component, so only resistor-based mitigation (resistor-10k/resistor-220) is possible",
+      "The build remains a single exposed breadboard prototype with no enclosure or PCB",
+      "Relay-module-5v and other actuator electrical ratings beyond what's listed are unspecified, so external accessory compatibility must be verified independently"
+    ]
+  },
+  "model": {
+    "name": "I want to create a",
+    "mcuInstanceId": "seed_inst_2c",
+    "components": [
+      {
+        "instanceId": "seed_inst_2c",
+        "catalogId": "esp32-devkit",
+        "ref": "U1",
+        "label": "ESP32 DevKit V1",
+        "function": null,
+        "target": null
+      },
+      {
+        "instanceId": "seed_inst_2d",
+        "catalogId": "pir-hc-sr501",
+        "ref": "U2",
+        "label": "PIR motion sensor",
+        "function": null,
+        "target": null
+      },
+      {
+        "instanceId": "seed_inst_2e",
+        "catalogId": "push-button-12mm",
+        "ref": "SW1",
+        "label": "Push button 12 mm",
+        "function": null,
+        "target": null
+      },
+      {
+        "instanceId": "seed_inst_2f",
+        "catalogId": "hc-sr04",
+        "ref": "U3",
+        "label": "HC-SR04 ultrasonic distance",
+        "function": null,
+        "target": null
+      },
+      {
+        "instanceId": "seed_inst_2g",
+        "catalogId": "buzzer-5v",
+        "ref": "U4",
+        "label": "Active buzzer module",
+        "function": null,
+        "target": null
+      },
+      {
+        "instanceId": "seed_inst_2h",
+        "catalogId": "oled-096-i2c",
+        "ref": "DS1",
+        "label": "OLED display 0.96\" I²C",
+        "function": null,
+        "target": null
+      },
+      {
+        "instanceId": "seed_inst_2i",
+        "catalogId": "relay-module-5v",
+        "ref": "U5",
+        "label": "Relay module (1 channel)",
+        "function": null,
+        "target": null
+      },
+      {
+        "instanceId": "seed_inst_2j",
+        "catalogId": "resistor-220",
+        "ref": "R1",
+        "label": "Resistor 220 Ω",
+        "function": null,
+        "target": null
+      },
+      {
+        "instanceId": "seed_inst_2k",
+        "catalogId": "resistor-10k",
+        "ref": "R2",
+        "label": "Resistor 10 kΩ",
+        "function": null,
+        "target": null
+      },
+      {
+        "instanceId": "seed_inst_2l",
+        "catalogId": "breadboard-half",
+        "ref": "U6",
+        "label": "Half-size breadboard",
+        "function": null,
+        "target": null
+      },
+      {
+        "instanceId": "seed_inst_2m",
+        "catalogId": "jumper-wires",
+        "ref": "U7",
+        "label": "Jumper wires (set)",
+        "function": null,
+        "target": null
+      },
+      {
+        "instanceId": "seed_inst_2n",
+        "catalogId": "usb-supply-5v",
+        "ref": "U8",
+        "label": "USB power supply 5 V / 2 A",
+        "function": null,
+        "target": null
+      }
+    ],
+    "nets": [
+      {
+        "id": "net_5v",
+        "name": "+5V",
+        "kind": "power",
+        "voltage": 5
+      },
+      {
+        "id": "net_3v3",
+        "name": "+3V3",
+        "kind": "power",
+        "voltage": 3.3
+      },
+      {
+        "id": "net_gnd",
+        "name": "GND",
+        "kind": "ground",
+        "voltage": 0
+      },
+      {
+        "id": "net_sig_gpio21",
+        "name": "GPIO21",
+        "kind": "i2c",
+        "voltage": 5
+      },
+      {
+        "id": "net_sig_gpio22",
+        "name": "GPIO22",
+        "kind": "i2c",
+        "voltage": 5
+      },
+      {
+        "id": "net_sig_gpio4",
+        "name": "GPIO4",
+        "kind": "signal",
+        "voltage": 5
+      },
+      {
+        "id": "net_sig_gpio5",
+        "name": "GPIO5",
+        "kind": "signal",
+        "voltage": 5
+      },
+      {
+        "id": "net_sig_gpio13",
+        "name": "GPIO13",
+        "kind": "signal",
+        "voltage": 5
+      },
+      {
+        "id": "net_sig_gpio14",
+        "name": "GPIO14",
+        "kind": "signal",
+        "voltage": 5
+      },
+      {
+        "id": "net_sig_gpio16",
+        "name": "GPIO16",
+        "kind": "signal",
+        "voltage": 5
+      },
+      {
+        "id": "net_sig_gpio17",
+        "name": "GPIO17",
+        "kind": "signal",
+        "voltage": 5
+      }
+    ],
+    "connections": [
+      {
+        "id": "seed_conn_2o",
+        "netId": "net_5v",
+        "netName": "+5V",
+        "netKind": "power",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "VIN"
+        },
+        "to": {
+          "instanceId": "seed_inst_2d",
+          "pinId": "VCC"
+        },
+        "protocol": "power"
+      },
+      {
+        "id": "seed_conn_2p",
+        "netId": "net_gnd",
+        "netName": "GND",
+        "netKind": "ground",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "GND1"
+        },
+        "to": {
+          "instanceId": "seed_inst_2d",
+          "pinId": "GND"
+        },
+        "protocol": "ground"
+      },
+      {
+        "id": "seed_conn_2q",
+        "netId": "net_gnd",
+        "netName": "GND",
+        "netKind": "ground",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "GND1"
+        },
+        "to": {
+          "instanceId": "seed_inst_2e",
+          "pinId": "P2"
+        },
+        "protocol": "ground"
+      },
+      {
+        "id": "seed_conn_2r",
+        "netId": "net_5v",
+        "netName": "+5V",
+        "netKind": "power",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "VIN"
+        },
+        "to": {
+          "instanceId": "seed_inst_2f",
+          "pinId": "VCC"
+        },
+        "protocol": "power"
+      },
+      {
+        "id": "seed_conn_2s",
+        "netId": "net_gnd",
+        "netName": "GND",
+        "netKind": "ground",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "GND1"
+        },
+        "to": {
+          "instanceId": "seed_inst_2f",
+          "pinId": "GND"
+        },
+        "protocol": "ground"
+      },
+      {
+        "id": "seed_conn_2t",
+        "netId": "net_5v",
+        "netName": "+5V",
+        "netKind": "power",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "VIN"
+        },
+        "to": {
+          "instanceId": "seed_inst_2g",
+          "pinId": "VCC"
+        },
+        "protocol": "power"
+      },
+      {
+        "id": "seed_conn_2u",
+        "netId": "net_gnd",
+        "netName": "GND",
+        "netKind": "ground",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "GND1"
+        },
+        "to": {
+          "instanceId": "seed_inst_2g",
+          "pinId": "GND"
+        },
+        "protocol": "ground"
+      },
+      {
+        "id": "seed_conn_2v",
+        "netId": "net_5v",
+        "netName": "+5V",
+        "netKind": "power",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "VIN"
+        },
+        "to": {
+          "instanceId": "seed_inst_2h",
+          "pinId": "VCC"
+        },
+        "protocol": "power"
+      },
+      {
+        "id": "seed_conn_2w",
+        "netId": "net_gnd",
+        "netName": "GND",
+        "netKind": "ground",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "GND1"
+        },
+        "to": {
+          "instanceId": "seed_inst_2h",
+          "pinId": "GND"
+        },
+        "protocol": "ground"
+      },
+      {
+        "id": "seed_conn_2x",
+        "netId": "net_5v",
+        "netName": "+5V",
+        "netKind": "power",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "VIN"
+        },
+        "to": {
+          "instanceId": "seed_inst_2i",
+          "pinId": "VCC"
+        },
+        "protocol": "power"
+      },
+      {
+        "id": "seed_conn_2y",
+        "netId": "net_gnd",
+        "netName": "GND",
+        "netKind": "ground",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "GND1"
+        },
+        "to": {
+          "instanceId": "seed_inst_2i",
+          "pinId": "GND"
+        },
+        "protocol": "ground"
+      },
+      {
+        "id": "seed_conn_2z",
+        "netId": "net_sig_gpio21",
+        "netName": "GPIO21",
+        "netKind": "i2c",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "GPIO21"
+        },
+        "to": {
+          "instanceId": "seed_inst_2h",
+          "pinId": "SDA"
+        },
+        "protocol": "i2c"
+      },
+      {
+        "id": "seed_conn_30",
+        "netId": "net_sig_gpio22",
+        "netName": "GPIO22",
+        "netKind": "i2c",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "GPIO22"
+        },
+        "to": {
+          "instanceId": "seed_inst_2h",
+          "pinId": "SCL"
+        },
+        "protocol": "i2c"
+      },
+      {
+        "id": "seed_conn_31",
+        "netId": "net_sig_gpio4",
+        "netName": "GPIO4",
+        "netKind": "signal",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "GPIO4"
+        },
+        "to": {
+          "instanceId": "seed_inst_2d",
+          "pinId": "OUT"
+        },
+        "protocol": "digital"
+      },
+      {
+        "id": "seed_conn_32",
+        "netId": "net_sig_gpio5",
+        "netName": "GPIO5",
+        "netKind": "signal",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "GPIO5"
+        },
+        "to": {
+          "instanceId": "seed_inst_2f",
+          "pinId": "TRIG"
+        },
+        "protocol": "digital"
+      },
+      {
+        "id": "seed_conn_33",
+        "netId": "net_sig_gpio13",
+        "netName": "GPIO13",
+        "netKind": "signal",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "GPIO13"
+        },
+        "to": {
+          "instanceId": "seed_inst_2f",
+          "pinId": "ECHO"
+        },
+        "protocol": "digital"
+      },
+      {
+        "id": "seed_conn_34",
+        "netId": "net_sig_gpio14",
+        "netName": "GPIO14",
+        "netKind": "signal",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "GPIO14"
+        },
+        "to": {
+          "instanceId": "seed_inst_2e",
+          "pinId": "P1"
+        },
+        "protocol": "gpio"
+      },
+      {
+        "id": "seed_conn_35",
+        "netId": "net_sig_gpio16",
+        "netName": "GPIO16",
+        "netKind": "signal",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "GPIO16"
+        },
+        "to": {
+          "instanceId": "seed_inst_2g",
+          "pinId": "IO"
+        },
+        "protocol": "digital"
+      },
+      {
+        "id": "seed_conn_36",
+        "netId": "net_sig_gpio17",
+        "netName": "GPIO17",
+        "netKind": "signal",
+        "from": {
+          "instanceId": "seed_inst_2c",
+          "pinId": "GPIO17"
+        },
+        "to": {
+          "instanceId": "seed_inst_2i",
+          "pinId": "IN"
+        },
+        "protocol": "digital"
+      }
+    ],
+    "enclosure": {
+      "width": 108,
+      "height": 52,
+      "depth": 235,
+      "wall": 2.4,
+      "lid": true,
+      "cutouts": [
+        {
+          "id": "cut_xh6b",
+          "kind": "display",
+          "face": "front",
+          "x": 45.15,
+          "y": 22.5,
+          "w": 21.7,
+          "h": 11.2,
+          "instanceId": "seed_inst_2h",
+          "label": "OLED display 0.96\" I²C window"
+        },
+        {
+          "id": "cut_y5ww",
+          "kind": "usb",
+          "face": "left",
+          "x": 14,
+          "y": 4,
+          "w": 8,
+          "h": 5,
+          "instanceId": "seed_inst_2c",
+          "label": "ESP32 DevKit V1 usb-micro access"
+        },
+        {
+          "id": "cut_zhw8",
+          "kind": "sensor",
+          "face": "bottom",
+          "x": 44,
+          "y": 9,
+          "w": 24,
+          "h": 18,
+          "instanceId": "seed_inst_2d",
+          "label": "PIR motion sensor aperture"
+        },
+        {
+          "id": "cut_10xxz",
+          "kind": "sensor",
+          "face": "bottom",
+          "x": 16.5,
+          "y": 66.5,
+          "w": 24,
+          "h": 15,
+          "instanceId": "seed_inst_2f",
+          "label": "HC-SR04 ultrasonic distance aperture"
+        },
+        {
+          "id": "cut_11u7x",
+          "kind": "vent",
+          "face": "top",
+          "x": 57,
+          "y": 64,
+          "w": 15,
+          "h": 12,
+          "instanceId": "seed_inst_2g",
+          "label": "Active buzzer module vent slots"
+        },
+        {
+          "id": "cut_12tts",
+          "kind": "connector",
+          "face": "front",
+          "x": 26,
+          "y": 5,
+          "w": 26,
+          "h": 8,
+          "instanceId": "seed_inst_2i",
+          "label": "Relay module (1 channel) screw-terminal access"
+        },
+        {
+          "id": "cut_13534",
+          "kind": "sensor",
+          "face": "bottom",
+          "x": 6,
+          "y": 158.5,
+          "w": 12,
+          "h": 7,
+          "instanceId": "seed_inst_2e",
+          "label": "Push button 12 mm aperture"
+        }
+      ],
+      "mountingHoles": [
+        {
+          "id": "hole_148qq",
+          "x": 8,
+          "y": 8,
+          "r": 1.6
+        },
+        {
+          "id": "hole_154pv",
+          "x": 104,
+          "y": 8,
+          "r": 1.6
+        },
+        {
+          "id": "hole_169ii",
+          "x": 8,
+          "y": 227,
+          "r": 1.6
+        },
+        {
+          "id": "hole_176m4",
+          "x": 104,
+          "y": 227,
+          "r": 1.6
+        }
+      ]
+    },
+    "placements": [
+      {
+        "instanceId": "seed_inst_2c",
+        "x": 6,
+        "y": 0,
+        "z": 6,
+        "mount": "floor",
+        "rot": 0
+      },
+      {
+        "instanceId": "seed_inst_2d",
+        "x": 40,
+        "y": 0,
+        "z": 6,
+        "mount": "floor",
+        "rot": 0
+      },
+      {
+        "instanceId": "seed_inst_2f",
+        "x": 6,
+        "y": 0,
+        "z": 64,
+        "mount": "floor",
+        "rot": 0
+      },
+      {
+        "instanceId": "seed_inst_2g",
+        "x": 57,
+        "y": 0,
+        "z": 64,
+        "mount": "floor",
+        "rot": 0
+      },
+      {
+        "instanceId": "seed_inst_2i",
+        "x": 6,
+        "y": 0,
+        "z": 90,
+        "mount": "floor",
+        "rot": 0
+      },
+      {
+        "instanceId": "seed_inst_2n",
+        "x": 55,
+        "y": 0,
+        "z": 90,
+        "mount": "floor",
+        "rot": 0
+      },
+      {
+        "instanceId": "seed_inst_2e",
+        "x": 6,
+        "y": 0,
+        "z": 156,
+        "mount": "floor",
+        "rot": 0
+      },
+      {
+        "instanceId": "seed_inst_2j",
+        "x": 24,
+        "y": 0,
+        "z": 156,
+        "mount": "floor",
+        "rot": 0
+      },
+      {
+        "instanceId": "seed_inst_2k",
+        "x": 36.3,
+        "y": 0,
+        "z": 156,
+        "mount": "floor",
+        "rot": 0
+      },
+      {
+        "instanceId": "seed_inst_2l",
+        "x": 6,
+        "y": 0,
+        "z": 174,
+        "mount": "floor",
+        "rot": 0
+      },
+      {
+        "instanceId": "seed_inst_2h",
+        "x": 42.35,
+        "y": 14.2,
+        "z": 230,
+        "mount": "front",
+        "rot": 0
+      }
+    ],
+    "circuit": {
+      "layout": {
+        "seed_inst_2c": {
+          "x": 40,
+          "y": 80
+        },
+        "seed_inst_2d": {
+          "x": 400,
+          "y": 40
+        },
+        "seed_inst_2e": {
+          "x": 680,
+          "y": 40
+        },
+        "seed_inst_2f": {
+          "x": 400,
+          "y": 230
+        },
+        "seed_inst_2g": {
+          "x": 680,
+          "y": 230
+        },
+        "seed_inst_2h": {
+          "x": 400,
+          "y": 420
+        },
+        "seed_inst_2i": {
+          "x": 680,
+          "y": 420
+        },
+        "seed_inst_2j": {
+          "x": 400,
+          "y": 610
+        },
+        "seed_inst_2k": {
+          "x": 680,
+          "y": 610
+        },
+        "seed_inst_2l": {
+          "x": 400,
+          "y": 800
+        },
+        "seed_inst_2m": {
+          "x": 680,
+          "y": 800
+        },
+        "seed_inst_2n": {
+          "x": 400,
+          "y": 990
+        }
+      }
+    },
+    "firmware": {
+      "language": "arduino",
+      "spec": {
+        "language": "arduino",
+        "intervalMs": 5000,
+        "moistureThreshold": 30,
+        "features": {
+          "displayReadings": true,
+          "buzzerAlarm": true,
+          "errorHandling": true,
+          "ledIndicator": false,
+          "serialLog": true
+        }
+      },
+      "dependencies": [
+        "Adafruit SSD1306",
+        "Adafruit GFX Library",
+        "Arduino core"
+      ],
+      "files": [
+        {
+          "path": "config.h",
+          "content": "// ---------------------------------------------------------------------------\n// Generated configuration — pin bindings mirror the circuit netlist.\n// Change a connection in the circuit studio and this file is regenerated as a\n// reviewable change set; it is never overwritten without approval.\n// ---------------------------------------------------------------------------\n#pragma once\n\n#define SAMPLE_INTERVAL_MS 5000UL\n#define SOIL_DRY_THRESHOLD 30\n\n// --- pin bindings ---\n#define PIN_U3_ECHO 13 // HC-SR04 ultrasonic distance · ECHO\n#define PIN_SW1_P1 14 // Push button 12 mm · 1\n#define PIN_U4_IO 16 // Active buzzer module · I/O\n#define PIN_U5_IN 17 // Relay module (1 channel) · IN\n#define PIN_DS1_SDA 21 // OLED display 0.96\" I²C · SDA\n#define PIN_DS1_SCL 22 // OLED display 0.96\" I²C · SCL\n#define PIN_U2_OUT 4 // PIR motion sensor · OUT\n#define PIN_U3_TRIG 5 // HC-SR04 ultrasonic distance · TRIG\n",
+          "editedByUser": false
+        },
+        {
+          "path": "sketch.ino",
+          "content": "// YOTZ STUDIO — generated sketch\n// Wiring, pin numbers and libraries are derived from the project's netlist.\n// Arduino compilation is not available in this environment; run `arduino-cli compile` locally.\n\n#include \"config.h\"\n#include <Arduino.h>\n#include <Wire.h>\n#include <Adafruit_GFX.h>\n#include <Adafruit_SSD1306.h>\n\nlong distanceCm = -1;\nbool motionDetected = false;\nbool muteAlarm = false;\nbool lastButton = HIGH;\nAdafruit_SSD1306 oled(128, 64, &Wire, -1);\nbool displayReady = false;\nbool sensorFault = false;\nunsigned long lastSample = 0;\n\nvoid readSensors() {\n  digitalWrite(5, LOW);\n  delayMicroseconds(2);\n  digitalWrite(5, HIGH);\n  delayMicroseconds(10);\n  digitalWrite(5, LOW);\n  const long echoUs = pulseIn(13, HIGH, 30000UL);\n  distanceCm = echoUs == 0 ? -1 : echoUs / 58;\n  motionDetected = digitalRead(4) == HIGH;\n  const bool button = digitalRead(14);\n  if (lastButton == HIGH && button == LOW) muteAlarm = !muteAlarm;\n  lastButton = button;\n}\n\nvoid updateOutputs() {\n  const bool alarm = motionDetected;\n  digitalWrite(16, alarm && !muteAlarm ? HIGH : LOW);\n  Serial.print(\"[sample] \");\n  Serial.print(\"dist=\"); Serial.print(distanceCm); Serial.print(\"cm \");\n  Serial.print(motionDetected ? \"motion \" : \"idle \");\n  Serial.println();\n}\n\nvoid updateDisplay() {\n  if (!displayReady) return;\n  oled.clearDisplay();\n  oled.setCursor(0, 26);\n  oled.print(\"Dist: \");\n  oled.print(distanceCm);\n  oled.print(\" cm\");\n  oled.setCursor(0, 26);\n  oled.print(motionDetected ? \"MOTION\" : \"clear \");\n  oled.setCursor(0, 44);\n  oled.print(\"OK\");\n  oled.display();\n}\n\nvoid setup() {\n  Serial.begin(9600);\n  pinMode(5, OUTPUT);\n  pinMode(13, INPUT);\n  pinMode(4, INPUT);\n  pinMode(14, INPUT_PULLUP);\n  pinMode(16, OUTPUT);\n  digitalWrite(16, LOW);\n  displayReady = oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);\n  if (!displayReady) {\n    Serial.println(\"[warn] SSD1306 not found on I2C 0x3C\");\n  } else {\n    oled.clearDisplay();\n    oled.setTextSize(1);\n    oled.setTextColor(SSD1306_WHITE);\n  }\n}\n\nvoid loop() {\n  const unsigned long now = millis();\n  if (now - lastSample < SAMPLE_INTERVAL_MS) return;\n  lastSample = now;\n\n  readSensors();\n  if (sensorFault) {\n    Serial.println(\"[error] sensor read failed — holding last value\");\n  }\n  updateOutputs();\n  updateDisplay();\n}\n",
+          "editedByUser": false
+        },
+        {
+          "path": "README.md",
+          "content": "# I want to create a — firmware\n\nTarget board: ESP32 DevKit V1 (ESP32-WROOM-32)\n\n## Pin bindings\n\n| Part | Pin | MCU pin | Protocol |\n| --- | --- | --- | --- |\n| U3 HC-SR04 ultrasonic distance | ECHO | GPIO13 | gpio |\n| SW1 Push button 12 mm | 1 | GPIO14 | gpio |\n| U4 Active buzzer module | I/O | GPIO16 | gpio |\n| U5 Relay module (1 channel) | IN | GPIO17 | gpio |\n| DS1 OLED display 0.96\" I²C | SDA | GPIO21 | i2c |\n| DS1 OLED display 0.96\" I²C | SCL | GPIO22 | i2c |\n| U2 PIR motion sensor | OUT | GPIO4 | gpio |\n| U3 HC-SR04 ultrasonic distance | TRIG | GPIO5 | gpio |\n\n## Libraries\n\n- Adafruit SSD1306\n- Adafruit GFX Library\n- Arduino core\n\nGenerated files mirror the circuit. Re-generating from the workspace produces a\nchange set you can review before it replaces this file.\n",
+          "editedByUser": false
+        }
+      ]
+    },
+    "ui": {
+      "transparent": false,
+      "exploded": false,
+      "showBoxes": false
+    }
+  }
+}
